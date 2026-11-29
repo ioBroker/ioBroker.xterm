@@ -24,7 +24,28 @@ interface TerminalPaneProps {
     send: (msg: ClientMessage) => void;
 }
 
+/** How long to wait for the browser's own paste event after Ctrl+Shift+V before reading the clipboard ourselves */
+const NATIVE_PASTE_TIMEOUT_MS = 100;
+
+/**
+ * The text that was last copied from a terminal selection. Without the Clipboard API (plain http, iframe of admin)
+ * the system clipboard cannot be read, and this is the only thing that a right click can paste. It is only valid as
+ * long as the clipboard cannot have changed: as soon as the page loses the focus (the user could copy something in
+ * another program or another admin tab) or something else is copied on the page, it is dropped.
+ */
 let internalClipboard = '';
+let ownCopy = false;
+
+window.addEventListener('blur', () => {
+    internalClipboard = '';
+});
+const dropInternalClipboard = (): void => {
+    if (!ownCopy) {
+        internalClipboard = '';
+    }
+};
+document.addEventListener('copy', dropInternalClipboard, true);
+document.addEventListener('cut', dropInternalClipboard, true);
 
 function copyToClipboard(text: string): void {
     internalClipboard = text;
@@ -42,32 +63,28 @@ function fallbackCopy(text: string): void {
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
+    ownCopy = true;
+    try {
+        document.execCommand('copy');
+    } finally {
+        ownCopy = false;
+        document.body.removeChild(ta);
+    }
 }
 
-async function getTextFromClipboard(): Promise<string> {
+/** Read the clipboard. An empty string means that it cannot be read and the user has to paste in the dialog. */
+async function readClipboard(): Promise<string> {
     if (navigator.clipboard?.readText) {
-        return navigator.clipboard.readText();
+        try {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+                return text;
+            }
+        } catch {
+            // Not allowed, e.g. in the iframe of admin without the permission "clipboard-read"
+        }
     }
-    const textArea = document.createElement('textarea');
-    textArea.style.position = 'fixed';
-    textArea.style.top = '0';
-    textArea.style.left = '0';
-    textArea.style.width = '2em';
-    textArea.style.height = '2em';
-    textArea.style.padding = '0';
-    textArea.style.border = 'none';
-    textArea.style.outline = 'none';
-    textArea.style.boxShadow = 'none';
-    textArea.style.background = 'transparent';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    document.execCommand('paste');
-    const value = textArea.value || internalClipboard;
-    document.body.removeChild(textArea);
-    return value;
+    return internalClipboard;
 }
 
 export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
@@ -78,6 +95,18 @@ export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
         const searchAddonRef = useRef<SearchAddon | null>(null);
         const [searchVisible, setSearchVisible] = useState(false);
         const [pasteVisible, setPasteVisible] = useState(false);
+
+        // `term.paste` (unlike sending the raw text) converts the line breaks and respects the bracketed paste mode,
+        // exactly like a paste with the keyboard
+        const pasteFromClipboard = useCallback((): void => {
+            void readClipboard().then(text => {
+                if (text && termRef.current) {
+                    termRef.current.paste(text);
+                } else {
+                    setPasteVisible(true);
+                }
+            });
+        }, []);
 
         useImperativeHandle(ref, () => ({
             write: (data: string) => {
@@ -152,6 +181,16 @@ export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
                 }
             });
 
+            // The browser's own paste (Ctrl+Shift+V is "paste as plain text") always brings the current content of
+            // the clipboard, also without the Clipboard API. xterm.js handles it itself; here it is only noticed.
+            const container = containerRef.current;
+            let nativePasteSeen = false;
+            let pasteFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+            const onNativePaste = (): void => {
+                nativePasteSeen = true;
+            };
+            container.addEventListener('paste', onNativePaste, true);
+
             // Keyboard shortcuts
             term.attachCustomKeyEventHandler(e => {
                 if (e.type !== 'keydown' || !e.ctrlKey || !e.shiftKey) {
@@ -162,15 +201,18 @@ export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
                     return false;
                 }
                 if (e.key === 'V') {
-                    getTextFromClipboard()
-                        .then(text => {
-                            if (text) {
-                                send({ method: 'key', tabId, key: text });
-                            } else {
-                                setPasteVisible(true);
-                            }
-                        })
-                        .catch(() => setPasteVisible(true));
+                    // Returning false without preventDefault lets the browser paste. Only if it does not (no paste
+                    // event follows), the clipboard is read here or the dialog is shown.
+                    nativePasteSeen = false;
+                    if (pasteFallbackTimer) {
+                        clearTimeout(pasteFallbackTimer);
+                    }
+                    pasteFallbackTimer = setTimeout(() => {
+                        pasteFallbackTimer = null;
+                        if (!nativePasteSeen) {
+                            pasteFromClipboard();
+                        }
+                    }, NATIVE_PASTE_TIMEOUT_MS);
                     return false;
                 }
                 return true;
@@ -184,6 +226,10 @@ export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
             send({ method: 'resize', tabId, cols: term.cols, rows: term.rows });
 
             return () => {
+                if (pasteFallbackTimer) {
+                    clearTimeout(pasteFallbackTimer);
+                }
+                container.removeEventListener('paste', onNativePaste, true);
                 term.dispose();
                 termRef.current = null;
                 fitAddonRef.current = null;
@@ -208,20 +254,12 @@ export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
 
             const handler = (event: MouseEvent): void => {
                 event.preventDefault();
-                getTextFromClipboard()
-                    .then(text => {
-                        if (text) {
-                            send({ method: 'key', tabId, key: text });
-                        } else {
-                            setPasteVisible(true);
-                        }
-                    })
-                    .catch(() => setPasteVisible(true));
+                pasteFromClipboard();
             };
 
             container.addEventListener('contextmenu', handler);
             return () => container.removeEventListener('contextmenu', handler);
-        }, [tabId, send]);
+        }, [pasteFromClipboard]);
 
         // Fit on visibility change
         useEffect(() => {
@@ -264,14 +302,13 @@ export const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(
             };
         }, [visible, tabId, send]);
 
-        const handlePaste = useCallback(
-            (text: string) => {
-                send({ method: 'key', tabId, key: text });
-                setPasteVisible(false);
-                termRef.current?.focus();
-            },
-            [tabId, send],
-        );
+        const handlePaste = useCallback((text: string) => {
+            setPasteVisible(false);
+            if (text) {
+                termRef.current?.paste(text);
+            }
+            termRef.current?.focus();
+        }, []);
 
         const handleSearchClose = useCallback(() => {
             setSearchVisible(false);

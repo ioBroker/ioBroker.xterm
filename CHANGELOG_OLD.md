@@ -1,4 +1,8 @@
 # Older changes
+## 3.0.0 (2026-04-12)
+* (bluefox) Migrated the adapter to Typescript
+* (bluefox) Added multiple terminal sessions
+
 ## 2.0.1 (2023-09-18)
 * (bluefox) xterm library updated
 * (bluefox) Move Lets encrypt settings to acme adapter

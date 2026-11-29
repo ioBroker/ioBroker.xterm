@@ -62,7 +62,7 @@ of the used resources, so another instance does not get configured to the same p
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.1.1 (2026-11-29)
 * (@GermanBluefox) The adapter tests run with js-controller 8 again (4.1.0 was not published)
 
 ### 4.1.0 (2026-11-29)
@@ -94,10 +94,6 @@ of the used resources, so another instance does not get configured to the same p
 * (bluefox) Added possibility to run under a specified user on Linux
 * (bluefox) Implemented paste on right mouse click
 * (bluefox) Implemented authentication for the terminal
-
-### 3.0.0 (2026-04-12)
-* (bluefox) Migrated the adapter to Typescript
-* (bluefox) Added multiple terminal sessions
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "xterm",
-    "version": "4.1.0",
+    "version": "4.1.1",
     "news": {
+      "4.1.1": {
+        "en": "The adapter tests run with js-controller 8 again (4.1.0 was not published)",
+        "de": "Die Adaptertests laufen wieder mit JS-Controller 8 (4.1.0 war nicht da)",
+        "ru": "Тесты адаптера снова запускаются с js-controller 8 (версия 4.1.0 не была опубликована)",
+        "pt": "O adaptador volta a testar o js-controller 8 (4.1.0 não foi publicado)",
+        "nl": "De adaptertests worden opnieuw uitgevoerd met js-controller 8 (4.1.0 is niet gepubliceerd)",
+        "fr": "L'adaptateur est à nouveau testé avec JS-Controller 8 (4.1.0 n'a pas été publié)",
+        "it": "L'adattatore esegue nuovamente js-controller 8 (4.1.0 non pubblicato)",
+        "es": "Las pruebas del adaptador se vuelven a hacer con js-controller 8 (la 4.1.0 no se publicó)",
+        "pl": "Testy adaptera ponownie uruchamiane są z kontrolerem js-8 (wersja 4.1.0 nie została opublikowana)",
+        "uk": "Тести адаптера знову виконуються з js-контролером 8 (4.1.0 не опубліковано)",
+        "zh-cn": "适配器测试再次使用 js-controller 8 运行（4.1.0 未发布）"
+      },
       "4.1.0": {
         "en": "The tab in admin runs through the port of admin, the login of admin is accepted\nCorrected paste: after something was selected in the terminal, the old selection was pasted instead of the current clipboard. Ctrl+Shift+V uses the paste of the browser now\nUpdated packages",
         "de": "Der Admin-Tab läuft über Admin-Port, Admin-Login wird akzeptiert\nKorrigiertes Einfügen: Nach Auswahl im Terminal wurde die alte Auswahl statt der aktuellen Zwischenablage eingefügt. Strg+Shift+V nutzt jetzt den Browser\nNeue Pakete",
@@ -80,19 +93,6 @@
         "pl": "Przekierowany adapter do Typescript\nDodano wiele sesji terminali",
         "uk": "Переміграний адаптер до Typescript\nДодано кілька терміналів",
         "zh-cn": "将适配器移到 Typescript\n添加多个终端会话"
-      },
-      "2.0.1": {
-        "en": "xterm library updated\nMove Lets encrypt settings to acme adapter\nMinimal supported node.js version is 16",
-        "de": "xterm library aktualisiert\nVerschieben Lassen Sie die Einstellungen zu einemcme Adapter verschlüsseln\nMinimal unterstützt node.js version is 16",
-        "ru": "обновлена библиотека xterm\nMove Lets зашифровать настройки в acme адаптер\nМинимальная поддерживаемая версия node.js 16",
-        "pt": "biblioteca xterm atualizado\nMover Permite criptografar configurações para o adaptador acme\nNode.js com suporte mínimo é 16",
-        "nl": "xterm bibliotheek update\nVerplaats Lets encrypt setting om acme adapter te maken\nMinimale ondersteunde node",
-        "fr": "xterm library updated\nDéplacer permet de chiffrer les paramètres à l'adaptateur acme\nVersion node.js supportée Minimal est 16",
-        "it": "xterm library aggiornato\nSposta Consente di crittografare le impostazioni all'adattatore acme\nMinimal supportato node.js versione è 16",
-        "es": "xterm library updated\nMover Permite encriptar los ajustes para el adaptador de acme\nMinimal soportado node.js versión es 16",
-        "pl": "biblioteki xterm\nMove Lets encrypts adapter to acme adapter\nMinimal supportowana wersja węzła wynosi 16",
-        "uk": "русскийукраїнськабеларускаяoʻzbek tilienglish\nПеремістити налаштування шифрування до адаптера Acme\nMinimal підтримуваний node.js версія 16",
-        "zh-cn": "更新图书馆\n让加密环境适应者\n米切尔支持不dejs版本为16。"
       }
     },
     "titleLang": {

@@ -1,4 +1,9 @@
 # Older changes
+## 2.0.1 (2023-09-18)
+* (bluefox) xterm library updated
+* (bluefox) Move Lets encrypt settings to acme adapter
+* (bluefox) Minimal supported node.js version is 16
+
 ## 1.1.0 (2022-10-08)
 * (Apollon77) Updated the xterm library
 * (Apollon77) Prepared for future js-controller versions

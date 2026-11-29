@@ -62,7 +62,7 @@ of the used resources, so another instance does not get configured to the same p
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.1.0 (2026-11-29)
 * (@GermanBluefox) The tab in admin runs through the port of admin, the login of admin is accepted
 * (@GermanBluefox) Corrected paste: after something was selected in the terminal, the old selection was pasted instead of the current clipboard. Ctrl+Shift+V uses the paste of the browser now
 * (@GermanBluefox) Updated packages
@@ -95,11 +95,6 @@ of the used resources, so another instance does not get configured to the same p
 ### 3.0.0 (2026-04-12)
 * (bluefox) Migrated the adapter to Typescript
 * (bluefox) Added multiple terminal sessions
-
-### 2.0.1 (2023-09-18)
-* (bluefox) xterm library updated
-* (bluefox) Move Lets encrypt settings to acme adapter
-* (bluefox) Minimal supported node.js version is 16
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

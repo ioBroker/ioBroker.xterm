@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "xterm",
-    "version": "4.0.2",
+    "version": "4.1.0",
     "news": {
+      "4.1.0": {
+        "en": "The tab in admin runs through the port of admin, the login of admin is accepted\nCorrected paste: after something was selected in the terminal, the old selection was pasted instead of the current clipboard. Ctrl+Shift+V uses the paste of the browser now\nUpdated packages",
+        "de": "Der Admin-Tab läuft über Admin-Port, Admin-Login wird akzeptiert\nKorrigiertes Einfügen: Nach Auswahl im Terminal wurde die alte Auswahl statt der aktuellen Zwischenablage eingefügt. Strg+Shift+V nutzt jetzt den Browser\nNeue Pakete",
+        "ru": "Вкладка в админке проходит через порт администратора, логин администратора принят\nИсправлена вставка: после того, как что-то было выбрано в терминале, вместо текущего буфера обмена вставлялась старая выборка. Ctrl+Shift+V теперь использует вставку браузера\nОбновленные пакеты",
+        "pt": "A guia admin passa pela porta admin, o login do admin é aceito\nColagem corrigida: após selecionar algo no terminal, a seleção antiga foi colada em vez da área de transferência atual. Ctrl+Shift+V agora cola o navegador\nPacotes novos",
+        "nl": "Het tabblad in admin loopt via de poort van admin; de login van admin wordt geaccepteerd\nGecorrigeerd plakken: nadat iets was geselecteerd in de terminal, werd de oude selectie geplakt in plaats van het huidige klembord. Ctrl+Shift+V gebruikt nu de pasta van de browser\nBijgewerkte pakketten",
+        "fr": "L'onglet Admin passe par le port d'admin, le login d'admin est accepté\nColler corrigé : une fois un élément sélectionné dans le terminal, l'ancienne sélection a été collée au lieu du presse-papiers actuel. Ctrl+Shift+V utilise le collage du navigateur\nPackages mis à jour",
+        "it": "La scheda admin passa alla porta admin, il login di admin è accettato\nIncolla corretta: dopo aver selezionato qualcosa nel terminale, è stata incollata la vecchia selezione e non gli appunti attuali. Ctrl+Shift+V ora usa l'incolla del browser\nPacchi nuovi",
+        "es": "La pestaña admin pasa por el puerto de admin, se acepta el inicio de sesión\nPegar corregido: después de seleccionar algo en la terminal, se pegó la selección anterior en lugar del portapapeles actual. Ctrl+Shift+V ahora usa la pasta del navegador\nPaquetes nuevos",
+        "pl": "Zakładka w administratorze przebiega przez port administratora, login administratora jest akceptowany\nPoprawione wklejanie: po wybraniu czegoś w terminalu stary wybór został wklejony zamiast bieżącego schowka. Ctrl+Shift+V używa teraz wklejania przeglądarki\nZaktualizowane pakiety",
+        "uk": "Вкладка в admin запускається через порт admin, вхід admin приймається\nВиправлена вставка: після того, як щось було вибрано в терміналі, старе виділення було вставлено замість поточного буфера обміну. Ctrl+Shift+V зараз використовує вставку браузера\nОновлені пакети",
+        "zh-cn": "管理员中的选项卡通过管理员端口运行，接受管理员登录\n更正了粘贴：在终端中选择某些内容后，将粘贴旧的选择而不是当前的剪贴板。Ctrl+Shift+V 现在使用浏览器的粘贴\n更新的软件包"
+      },
       "4.0.2": {
         "en": "Admin 7.6.20+ is required. Compact mode no longer can exit the whole host process. The tests run on Windows and macOS too\nAdded HTTP/2 (with HTTP/1.1 fallback) for HTTPS, can be switched off with the option \"Use HTTP/2\"\nThe used port is reported to js-controller 8+\nmacOS: the shells could not start, because the `spawn-helper` of node-pty was not executable",
         "de": "Admin 7.6.20+ ist nötig. Der Kompaktmodus beendet nicht mehr den Host-Prozess. Die Tests laufen auch unter Mac OS\nHTTP/2 (mit HTTP/1.1-Fallback) für HTTPS hinzugefügt, abschaltbar mit „Use HTTP/2“\nDer benutzte Port ist js-controller 8+\nmacOS: Die Shells starteten nicht, da der Spawn-Helfer von Node-Pty nicht lauffähig war",
@@ -80,19 +93,6 @@
         "pl": "biblioteki xterm\nMove Lets encrypts adapter to acme adapter\nMinimal supportowana wersja węzła wynosi 16",
         "uk": "русскийукраїнськабеларускаяoʻzbek tilienglish\nПеремістити налаштування шифрування до адаптера Acme\nMinimal підтримуваний node.js версія 16",
         "zh-cn": "更新图书馆\n让加密环境适应者\n米切尔支持不dejs版本为16。"
-      },
-      "1.1.0": {
-        "en": "Update xterm library\nPrepare for future js-controller versions",
-        "de": "Xterm Bibliothek aktualisieren\nBereiten Sie sich auf zukünftige js-Controller-Versionen",
-        "ru": "Обновление библиотеки xterm\nПодготовьтесь к будущим версиям js-controller",
-        "pt": "Atualizar biblioteca xterm\nPrepare-se para futuras versões js-controller",
-        "nl": "Update Xterm bibliotheek\nBereid je voor op toekomstige Js-controller versie",
-        "fr": "Mettre à jour la bibliothèque xterm\nPréparez-vous pour les versions futures de js-controller",
-        "it": "Aggiornare la libreria xterm\nPrepararsi per le future versioni js-controller",
-        "es": "Actualizar la biblioteca xterm\nPrepararse para futuras versiones js-controller",
-        "pl": "Biblioteka xterma\nPrepare for future js-controller version",
-        "zh-cn": "更新图书馆\n今后防污版本的编制",
-        "uk": "Оновлено бібліотеку xterm\nПідготовка до майбутніх версій js-controller"
       }
     },
     "titleLang": {
